@@ -5,6 +5,7 @@ import {
   formatNationalId,
   normalizeDigits,
   compressImageFile,
+  getPatientStatusFlags,
   BANGPLAMA_SUBDISTRICTS,
 } from '../utils/helpers.js';
 import { dataService } from '../services/dataService.js';
@@ -69,6 +70,33 @@ export function renderPatientFormView({
     },
     '🔍 ค้นหา'
   );
+
+  const initialNoId = Boolean(editingPatient && !normalizeDigits(editingPatient.nationalId));
+  const noNationalIdCheckbox = el('input', {
+    type: 'checkbox',
+    id: 'pf-no-national-id',
+    name: 'noNationalId',
+    checked: initialNoId,
+  });
+
+  function syncNoNationalIdState() {
+    const noId = noNationalIdCheckbox.checked;
+    nationalIdInput.required = !noId;
+    nationalIdInput.disabled = noId;
+    lookupBtn.disabled = noId;
+    if (noId) {
+      nationalIdInput.value = '';
+      nationalIdInput.placeholder = 'ไม่มีข้อมูลเลขบัตรประชาชน';
+      nationalIdInput.setCustomValidity('');
+      nationalIdInput.classList.remove('user-invalid-fallback');
+      nationalIdInput.setAttribute('aria-invalid', 'false');
+    } else {
+      nationalIdInput.placeholder = 'X-XXXX-XXXXX-XX-X';
+    }
+  }
+
+  noNationalIdCheckbox.addEventListener('change', syncNoNationalIdState);
+  syncNoNationalIdState();
 
   // 2) ชื่อ-นามสกุล ผู้ป่วย | ชื่อเล่น
   const prefillName = !editingPatient && prefillDigits.length < 5 ? prefillQuery : '';
@@ -142,20 +170,61 @@ export function renderPatientFormView({
   });
 
   // 6) ตำบล | อำเภอ | จังหวัด
-  const subdistrictDatalist = el(
-    'datalist',
-    { id: 'bpm-subdistricts-list' },
-    ...BANGPLAMA_SUBDISTRICTS.map((sd) => el('option', { value: sd }))
+  const subdistrictOptions = Array.from(
+    new Set([
+      ...BANGPLAMA_SUBDISTRICTS,
+      ...patients.map((p) => String(p.subdistrict || '').trim()).filter(Boolean),
+    ])
   );
 
-  const subdistrictInput = el('input', {
+  const subdistrictSelect = el(
+    'select',
+    { id: 'pf-subdistrict', name: 'subdistrict' },
+    el('option', { value: '' }, '- เลือกตำบล -'),
+    ...subdistrictOptions.map((sd) => el('option', { value: sd }, sd)),
+    el('option', { value: '__OTHER__' }, 'อื่นๆ (ระบุเอง...)')
+  );
+
+  const subdistrictOtherInput = el('input', {
     type: 'text',
-    id: 'pf-subdistrict',
-    name: 'subdistrict',
-    list: 'bpm-subdistricts-list',
-    placeholder: 'เช่น ต.โคกคราม',
-    value: editingPatient?.subdistrict || '',
+    id: 'pf-subdistrict-other',
+    name: 'subdistrictOther',
+    placeholder: 'พิมพ์ชื่อตำบล เช่น ต.โคกคราม',
+    hidden: true,
+    style: 'margin-top: 0.4rem;',
   });
+
+  function setSubdistrictValue(val) {
+    const trimmed = String(val || '').trim();
+    if (!trimmed) {
+      subdistrictSelect.value = '';
+      subdistrictOtherInput.value = '';
+      subdistrictOtherInput.hidden = true;
+    } else if (subdistrictOptions.includes(trimmed)) {
+      subdistrictSelect.value = trimmed;
+      subdistrictOtherInput.value = '';
+      subdistrictOtherInput.hidden = true;
+    } else {
+      subdistrictSelect.value = '__OTHER__';
+      subdistrictOtherInput.value = trimmed;
+      subdistrictOtherInput.hidden = false;
+    }
+  }
+
+  function getSubdistrictValue() {
+    if (subdistrictSelect.value === '__OTHER__') {
+      return subdistrictOtherInput.value.trim();
+    }
+    return subdistrictSelect.value;
+  }
+
+  subdistrictSelect.addEventListener('change', () => {
+    const isOther = subdistrictSelect.value === '__OTHER__';
+    subdistrictOtherInput.hidden = !isOther;
+    if (isOther) subdistrictOtherInput.focus();
+  });
+
+  setSubdistrictValue(editingPatient?.subdistrict || '');
 
   const districtInput = el('input', {
     type: 'text',
@@ -180,6 +249,39 @@ export function renderPatientFormView({
     placeholder: 'ระบุข้อมูลเพิ่มเติม (ถ้ามี)',
   });
   noteInput.value = editingPatient?.note || '';
+
+  // 7.5) สถานะปัจจุบันของผู้ป่วย (เสียชีวิต / ติดคุก / อยู่นอกพื้นที่ สภ.บางปลาม้า / หายดีแล้ว)
+  const initialFlags = editingPatient
+    ? getPatientStatusFlags(editingPatient)
+    : { isDeceased: false, isIncarcerated: false, isOutsideArea: false, isRecovered: false };
+
+  const deceasedCheckbox = el('input', {
+    type: 'checkbox',
+    id: 'pf-is-deceased',
+    name: 'isDeceased',
+    checked: initialFlags.isDeceased,
+  });
+
+  const incarceratedCheckbox = el('input', {
+    type: 'checkbox',
+    id: 'pf-is-incarcerated',
+    name: 'isIncarcerated',
+    checked: initialFlags.isIncarcerated,
+  });
+
+  const outsideAreaCheckbox = el('input', {
+    type: 'checkbox',
+    id: 'pf-is-outside-area',
+    name: 'isOutsideArea',
+    checked: initialFlags.isOutsideArea,
+  });
+
+  const recoveredCheckbox = el('input', {
+    type: 'checkbox',
+    id: 'pf-is-recovered',
+    name: 'isRecovered',
+    checked: initialFlags.isRecovered,
+  });
 
   // 8) ภาพถ่าย (เลือกได้หลายภาพ)
   const fileInput = el('input', {
@@ -246,7 +348,7 @@ export function renderPatientFormView({
     renderPhotoPreviews();
   });
 
-  // 9) พิกัดสถานที่ (GPS)
+  // 9) พิกัดสถานที่ (GPS) — ปุ่มดึงพิกัด GPS ปัจจุบัน + ช่องกรอก "ละติจูด, ลองจิจูด" (ไม่บังคับ)
   const gpsBtn = el(
     'button',
     {
@@ -256,7 +358,58 @@ export function renderPatientFormView({
     '📌 ดึงพิกัด GPS ปัจจุบัน'
   );
 
+  const coordsInput = el('input', {
+    type: 'text',
+    id: 'pf-coords',
+    name: 'coords',
+    autocorrect: 'off',
+    autocapitalize: 'none',
+    spellcheck: 'false',
+    placeholder: 'ละติจูด, ลองจิจูด (ไม่บังคับ)',
+    value:
+      gps && typeof gps.lat === 'number' && typeof gps.lng === 'number'
+        ? `${gps.lat}, ${gps.lng}`
+        : '',
+  });
+
   const gpsStatusBox = el('div', { class: 'gps-status-box', role: 'status' });
+
+  function parseCoordsString(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return { empty: true, valid: true, gps: null };
+    const parts = text.split(/[,\s]+/).filter(Boolean);
+    if (parts.length !== 2) return { empty: false, valid: false, gps: null };
+    const lat = Number(parts[0]);
+    const lng = Number(parts[1]);
+    if (
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lng) ||
+      lat < -90 ||
+      lat > 90 ||
+      lng < -180 ||
+      lng > 180
+    ) {
+      return { empty: false, valid: false, gps: null };
+    }
+    return {
+      empty: false,
+      valid: true,
+      gps: {
+        lat,
+        lng,
+        capturedAt: gps?.capturedAt || new Date().toISOString(),
+      },
+    };
+  }
+
+  function syncGpsFromInput() {
+    coordsInput.setCustomValidity('');
+    const parsed = parseCoordsString(coordsInput.value);
+    gps = parsed.valid ? parsed.gps : null;
+    renderGpsStatus();
+  }
+
+  coordsInput.addEventListener('input', syncGpsFromInput);
 
   function renderGpsStatus() {
     clearNode(gpsStatusBox);
@@ -278,6 +431,8 @@ export function renderPatientFormView({
               class: 'btn btn-danger-outline btn-sm',
               onClick: () => {
                 gps = null;
+                coordsInput.value = '';
+                coordsInput.setCustomValidity('');
                 renderGpsStatus();
               },
             },
@@ -287,7 +442,7 @@ export function renderPatientFormView({
       );
     } else {
       gpsStatusBox.className = 'gps-status-box';
-      gpsStatusBox.textContent = 'ยังไม่ได้ดึงพิกัดตำแหน่ง';
+      gpsStatusBox.textContent = 'ยังไม่ได้ระบุพิกัดตำแหน่ง (ไม่บังคับใส่)';
     }
   }
 
@@ -306,6 +461,8 @@ export function renderPatientFormView({
           accuracy: Math.round(pos.coords.accuracy || 0),
           capturedAt: new Date().toISOString(),
         };
+        coordsInput.value = `${gps.lat.toFixed(6)}, ${gps.lng.toFixed(6)}`;
+        coordsInput.setCustomValidity('');
         gpsBtn.disabled = false;
         gpsBtn.textContent = '📌 ดึงพิกัด GPS ปัจจุบัน';
         renderGpsStatus();
@@ -327,6 +484,8 @@ export function renderPatientFormView({
   // Populate form when searching by National ID
   function loadPatientIntoForm(found) {
     editingPatient = found;
+    noNationalIdCheckbox.checked = !normalizeDigits(found.nationalId);
+    syncNoNationalIdState();
     nationalIdInput.value = found.nationalId || '';
     fullNameInput.value = found.fullName || '';
     nicknameInput.value = found.nickname || '';
@@ -335,12 +494,22 @@ export function renderPatientFormView({
     colorSelect.value = found.colorGroup || '';
     addressNoInput.value = found.addressNo || '';
     mooInput.value = found.moo || '';
-    subdistrictInput.value = found.subdistrict || '';
+    setSubdistrictValue(found.subdistrict || '');
     districtInput.value = found.district || '';
     provinceInput.value = found.province || '';
     noteInput.value = found.note || '';
+    const flags = getPatientStatusFlags(found);
+    deceasedCheckbox.checked = flags.isDeceased;
+    incarceratedCheckbox.checked = flags.isIncarcerated;
+    outsideAreaCheckbox.checked = flags.isOutsideArea;
+    recoveredCheckbox.checked = flags.isRecovered;
     photos = Array.isArray(found.photos) ? [...found.photos] : [];
     gps = found.gps ? { ...found.gps } : null;
+    coordsInput.value =
+      gps && typeof gps.lat === 'number' && typeof gps.lng === 'number'
+        ? `${gps.lat}, ${gps.lng}`
+        : '';
+    coordsInput.setCustomValidity('');
     modeLabel.textContent = `โหมดแก้ไขข้อมูล: ${found.fullName} (ลำดับที่ ${found.seqNo || '-'})`;
     renderPhotoPreviews();
     renderGpsStatus();
@@ -430,7 +599,13 @@ export function renderPatientFormView({
       { class: 'field' },
       el('label', { for: 'pf-national-id' }, 'เลขบัตรประจำตัวประชาชน', el('span', { class: 'req-star', 'aria-hidden': 'true' }, '*')),
       el('div', { class: 'input-with-action' }, nationalIdInput, lookupBtn),
-      el('div', { id: 'pf-national-id-error', class: 'error-msg' }, el('span', { role: 'img', 'aria-label': 'ข้อผิดพลาด' }, '⚠'), ' กรุณากรอกเลขบัตรประจำตัวประชาชน 13 หลักให้ครบถ้วน')
+      el('div', { id: 'pf-national-id-error', class: 'error-msg' }, el('span', { role: 'img', 'aria-label': 'ข้อผิดพลาด' }, '⚠'), ' กรุณากรอกเลขบัตรประจำตัวประชาชน 13 หลัก หรือติ๊ก "ไม่มีข้อมูล"'),
+      el(
+        'label',
+        { for: 'pf-no-national-id', class: 'inline-checkbox-row' },
+        noNationalIdCheckbox,
+        el('span', {}, 'ไม่มีข้อมูลเลขบัตรประชาชน (ไม่ได้ขอมา / ไม่ทราบเลขบัตร)')
+      )
     ),
     el(
       'div',
@@ -460,11 +635,40 @@ export function renderPatientFormView({
     el(
       'div',
       { class: 'form-grid-3' },
-      el('div', { class: 'field' }, el('label', { for: 'pf-subdistrict' }, 'ตำบล'), subdistrictInput, subdistrictDatalist),
+      el('div', { class: 'field' }, el('label', { for: 'pf-subdistrict' }, 'ตำบล'), subdistrictSelect, subdistrictOtherInput),
       el('div', { class: 'field' }, el('label', { for: 'pf-district' }, 'อำเภอ'), districtInput),
       el('div', { class: 'field' }, el('label', { for: 'pf-province' }, 'จังหวัด'), provinceInput)
     ),
     el('div', { class: 'field' }, el('label', { for: 'pf-note' }, 'หมายเหตุ'), noteInput),
+    el(
+      'fieldset',
+      { class: 'status-fieldset' },
+      el('legend', {}, 'สถานะปัจจุบัน (เพื่อแยกออกจากทะเบียนผู้ยังมีชีวิตในพื้นที่)'),
+      el(
+        'label',
+        { for: 'pf-is-deceased', class: 'inline-checkbox-row' },
+        deceasedCheckbox,
+        el('span', {}, '⚰️ เสียชีวิตแล้ว (ย้ายไปเก็บในประวัติผู้เสียชีวิต ไม่รวมในยอดผู้มีชีวิต)')
+      ),
+      el(
+        'label',
+        { for: 'pf-is-incarcerated', class: 'inline-checkbox-row' },
+        incarceratedCheckbox,
+        el('span', {}, '⛓️ ติดคุกอยู่ / ถูกจำคุก')
+      ),
+      el(
+        'label',
+        { for: 'pf-is-outside-area', class: 'inline-checkbox-row' },
+        outsideAreaCheckbox,
+        el('span', {}, '📍 อยู่นอกพื้นที่ สภ.บางปลาม้า')
+      ),
+      el(
+        'label',
+        { for: 'pf-is-recovered', class: 'inline-checkbox-row' },
+        recoveredCheckbox,
+        el('span', {}, '💚 หายดีแล้ว / ปกติแล้ว (แยกออกจากทะเบียนผู้ป่วยปัจจุบัน)')
+      )
+    ),
     el(
       'div',
       { class: 'field' },
@@ -476,8 +680,9 @@ export function renderPatientFormView({
     el(
       'div',
       { class: 'field gps-section' },
-      el('label', {}, 'พิกัดสถานที่'),
+      el('label', { for: 'pf-coords' }, 'พิกัดสถานที่ (ไม่บังคับ)'),
       gpsBtn,
+      coordsInput,
       gpsStatusBox
     ),
     saveBtn,
@@ -486,12 +691,20 @@ export function renderPatientFormView({
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const digits = normalizeDigits(nationalIdInput.value);
-    // ยอมรับเลขบัตร 13 หลัก หรือกรณีไม่มีเลขบัตรเดิมในระบบให้แก้ไขได้ถ้ามีข้อมูลอยู่แล้ว
-    if (digits.length > 0 && digits.length !== 13) {
-      nationalIdInput.setCustomValidity('กรุณากรอกเลขบัตรประจำตัวประชาชนให้ครบ 13 หลัก');
+    const digits = noNationalIdCheckbox.checked ? '' : normalizeDigits(nationalIdInput.value);
+    if (!noNationalIdCheckbox.checked && digits.length !== 13) {
+      nationalIdInput.setCustomValidity('กรุณากรอกเลขบัตรประจำตัวประชาชนให้ครบ 13 หลัก หรือติ๊กไม่มีข้อมูล');
     } else {
       nationalIdInput.setCustomValidity('');
+    }
+
+    // ตรวจสอบพิกัดหากมีการกรอก (ถ้าเว้นว่าง = ผ่าน ไม่บังคับ)
+    const parsedCoords = parseCoordsString(coordsInput.value);
+    if (!parsedCoords.valid) {
+      coordsInput.setCustomValidity('กรุณากรอกพิกัดในรูปแบบ "ละติจูด, ลองจิจูด" เช่น 14.403215, 100.145678');
+    } else {
+      coordsInput.setCustomValidity('');
+      gps = parsedCoords.gps;
     }
 
     if (!form.reportValidity()) {
@@ -526,10 +739,14 @@ export function renderPatientFormView({
           colorGroup: colorSelect.value,
           addressNo: addressNoInput.value,
           moo: mooInput.value,
-          subdistrict: subdistrictInput.value,
+          subdistrict: getSubdistrictValue(),
           district: districtInput.value,
           province: provinceInput.value,
           note: noteInput.value,
+          isDeceased: deceasedCheckbox.checked,
+          isIncarcerated: incarceratedCheckbox.checked,
+          isOutsideArea: outsideAreaCheckbox.checked,
+          isRecovered: recoveredCheckbox.checked,
           photos,
           gps,
         },

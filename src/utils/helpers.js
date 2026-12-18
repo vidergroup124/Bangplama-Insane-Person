@@ -145,14 +145,63 @@ const FIELD_LABELS = {
   note: 'หมายเหตุ',
   diagnosis: 'วินิจฉัยโรค',
   diagnosisCode: 'รหัสโรค',
+  isDeceased: 'สถานะเสียชีวิต',
+  isIncarcerated: 'สถานะติดคุก',
+  isOutsideArea: 'สถานะนอกพื้นที่',
+  isRecovered: 'สถานะหายดีแล้ว',
 };
+
+const BOOLEAN_STATUS_FIELDS = new Set(['isDeceased', 'isIncarcerated', 'isOutsideArea', 'isRecovered']);
+
+export function getPatientStatusFlags(p) {
+  const note = String(p?.note || '');
+  const isDeceased =
+    typeof p?.isDeceased === 'boolean' ? p.isDeceased : note.includes('เสียชีวิต');
+  const isIncarcerated =
+    typeof p?.isIncarcerated === 'boolean'
+      ? p.isIncarcerated
+      : note.includes('จำคุก') || note.includes('ติดคุก');
+  const isOutsideArea =
+    typeof p?.isOutsideArea === 'boolean'
+      ? p.isOutsideArea
+      : note.includes('นอกพื้นที่');
+  const isRecovered =
+    typeof p?.isRecovered === 'boolean'
+      ? p.isRecovered
+      : note.includes('หายดี') || note.includes('หายเป็นปกติ');
+  return {
+    isDeceased,
+    isIncarcerated,
+    isOutsideArea,
+    isRecovered,
+    isActiveLivingInArea: !isDeceased && !isIncarcerated && !isOutsideArea && !isRecovered,
+  };
+}
+
+export function getPatientStatusLabels(p) {
+  const flags = getPatientStatusFlags(p);
+  const labels = [];
+  if (flags.isDeceased) labels.push({ key: 'deceased', text: '⚰️ เสียชีวิตแล้ว' });
+  if (flags.isIncarcerated) labels.push({ key: 'incarcerated', text: '⛓️ ติดคุกอยู่' });
+  if (flags.isOutsideArea) labels.push({ key: 'outside', text: '📍 นอกพื้นที่ สภ.บางปลาม้า' });
+  if (flags.isRecovered) labels.push({ key: 'recovered', text: '💚 หายดีแล้ว' });
+  return labels;
+}
 
 export function diffPatientRecords(before, after) {
   const changes = {};
   const parts = [];
+  const beforeFlags = getPatientStatusFlags(before);
   for (const [key, label] of Object.entries(FIELD_LABELS)) {
-    const prevVal = String(before?.[key] ?? '').trim();
-    const nextVal = String(after?.[key] ?? '').trim();
+    let prevVal;
+    let nextVal;
+    if (BOOLEAN_STATUS_FIELDS.has(key)) {
+      prevVal = beforeFlags[key] ? 'ใช่' : 'ไม่ใช่';
+      nextVal = after?.[key] ? 'ใช่' : 'ไม่ใช่';
+    } else {
+      prevVal = String(before?.[key] ?? '').trim();
+      nextVal = String(after?.[key] ?? '').trim();
+    }
     if (prevVal !== nextVal) {
       changes[key] = { from: prevVal, to: nextVal };
       parts.push(`${label}: "${prevVal || '-'}" → "${nextVal || '-'}"`);

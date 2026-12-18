@@ -17,7 +17,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": "นางแสวง มาตรวิจิตร.jpg"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 2,
@@ -36,7 +39,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": "นางบังอร หวนบุตตา.jpg"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 3,
@@ -55,7 +61,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "เขียว",
     "note": "",
-    "legacyPhotoRef": "ชโลธรแซ่ซิ้ม"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 4,
@@ -74,7 +83,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "แดง",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 5,
@@ -93,7 +105,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 6,
@@ -112,7 +127,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 7,
@@ -131,7 +149,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 8,
@@ -150,7 +171,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 9,
@@ -169,7 +193,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 10,
@@ -188,7 +215,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 11,
@@ -207,7 +237,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 12,
@@ -226,7 +259,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 13,
@@ -245,7 +281,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 14,
@@ -264,7 +303,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "ส้ม",
     "note": "ถูกจับกุมเสพ",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 15,
@@ -283,7 +325,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 16,
@@ -302,7 +347,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 17,
@@ -321,7 +369,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 18,
@@ -340,7 +391,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 19,
@@ -359,7 +413,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "แดง",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 20,
@@ -378,7 +435,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "ส้ม",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 21,
@@ -397,7 +457,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 22,
@@ -416,7 +479,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 23,
@@ -435,7 +501,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 24,
@@ -454,7 +523,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 25,
@@ -473,7 +545,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 26,
@@ -492,7 +567,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 27,
@@ -511,7 +589,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 28,
@@ -530,7 +611,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "แดง",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 29,
@@ -549,7 +633,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 30,
@@ -568,7 +655,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 31,
@@ -587,7 +677,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 32,
@@ -606,7 +699,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 33,
@@ -625,7 +721,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 34,
@@ -644,7 +743,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 35,
@@ -663,7 +765,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 36,
@@ -682,7 +787,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "ส้ม",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 37,
@@ -701,7 +809,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 38,
@@ -720,7 +831,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "เสียชีวิต",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": true,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 39,
@@ -739,7 +853,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "ส้ม",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 40,
@@ -758,7 +875,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 41,
@@ -777,7 +897,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 42,
@@ -796,7 +919,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 43,
@@ -815,7 +941,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 44,
@@ -834,7 +963,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 45,
@@ -853,7 +985,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 46,
@@ -872,7 +1007,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 47,
@@ -891,7 +1029,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 48,
@@ -910,7 +1051,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 49,
@@ -929,7 +1073,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 50,
@@ -948,7 +1095,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 51,
@@ -967,7 +1117,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 52,
@@ -986,7 +1139,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 53,
@@ -1005,7 +1161,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 54,
@@ -1024,7 +1183,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 55,
@@ -1043,7 +1205,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 56,
@@ -1062,7 +1227,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 57,
@@ -1081,7 +1249,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "แดง",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 58,
@@ -1100,7 +1271,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 59,
@@ -1119,7 +1293,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 60,
@@ -1138,7 +1315,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 61,
@@ -1157,7 +1337,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 62,
@@ -1176,7 +1359,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "ส้ม",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 63,
@@ -1195,7 +1381,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 64,
@@ -1214,7 +1403,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "ส้ม",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 65,
@@ -1233,7 +1425,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 66,
@@ -1252,7 +1447,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "แดง",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 67,
@@ -1271,7 +1469,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "ส้ม",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 68,
@@ -1290,7 +1491,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 69,
@@ -1309,7 +1513,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 70,
@@ -1328,7 +1535,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 71,
@@ -1347,7 +1557,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 72,
@@ -1366,7 +1579,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 73,
@@ -1385,7 +1601,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 74,
@@ -1404,7 +1623,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "เขียว",
     "note": "",
-    "legacyPhotoRef": "อลงกรณ์ รูปสวยดี"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 75,
@@ -1423,7 +1645,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 76,
@@ -1442,7 +1667,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 77,
@@ -1461,7 +1689,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 78,
@@ -1480,7 +1711,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 79,
@@ -1499,7 +1733,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 80,
@@ -1518,7 +1755,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 81,
@@ -1537,7 +1777,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 82,
@@ -1556,7 +1799,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "แดง",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 83,
@@ -1575,7 +1821,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 84,
@@ -1594,7 +1843,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 85,
@@ -1613,7 +1865,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "เขียว",
     "note": "",
-    "legacyPhotoRef": "มนตรี บุญเขตต์"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 86,
@@ -1632,7 +1887,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "แดง",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 87,
@@ -1651,7 +1909,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 88,
@@ -1670,7 +1931,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "ออกนอกพื้นที่",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": true
   },
   {
     "seqNo": 89,
@@ -1689,7 +1953,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 90,
@@ -1708,7 +1975,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "แดง",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 91,
@@ -1727,7 +1997,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "เขียว",
     "note": "",
-    "legacyPhotoRef": "สมชายเกิดแก้ว"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 92,
@@ -1746,7 +2019,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "เขียว",
     "note": "",
-    "legacyPhotoRef": "สุรชัย บุญช่วย"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 93,
@@ -1765,7 +2041,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 94,
@@ -1784,7 +2063,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 95,
@@ -1803,7 +2085,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 96,
@@ -1822,7 +2107,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 97,
@@ -1841,7 +2129,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 98,
@@ -1860,7 +2151,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "แดง",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 99,
@@ -1879,7 +2173,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "ส้ม",
     "note": "โดนจำคุก",
-    "legacyPhotoRef": "นเรศ มั่งบุญชัง"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": true,
+    "isOutsideArea": false
   },
   {
     "seqNo": 100,
@@ -1898,7 +2195,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "แดง",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 101,
@@ -1917,7 +2217,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 102,
@@ -1936,7 +2239,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 103,
@@ -1955,7 +2261,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 104,
@@ -1974,7 +2283,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 105,
@@ -1993,7 +2305,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 106,
@@ -2012,7 +2327,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 107,
@@ -2031,7 +2349,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 108,
@@ -2050,7 +2371,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 109,
@@ -2069,7 +2393,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 110,
@@ -2088,7 +2415,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "เขียว",
     "note": "ออทิสติก, สมาธิสั้น",
-    "legacyPhotoRef": "ภูมิศิลป์ อินทรขันตี"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 111,
@@ -2107,7 +2437,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "เขียว",
     "note": "ผู้ป่วย รักษา เรื่องสุรา",
-    "legacyPhotoRef": "อาธิป พวงแก้ว"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 112,
@@ -2126,7 +2459,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "ส้ม",
     "note": "รับการบำบัดรักษาอยู่ ที่ จ.นครศรีฯ",
-    "legacyPhotoRef": "บรรเจิด แก้วปานดี"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 113,
@@ -2145,7 +2481,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 114,
@@ -2164,7 +2503,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 115,
@@ -2183,7 +2525,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 116,
@@ -2202,7 +2547,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 117,
@@ -2221,7 +2569,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 118,
@@ -2240,7 +2591,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 119,
@@ -2259,7 +2613,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 120,
@@ -2278,7 +2635,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 121,
@@ -2297,7 +2657,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 122,
@@ -2316,7 +2679,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 123,
@@ -2335,7 +2701,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 124,
@@ -2354,7 +2723,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 125,
@@ -2373,7 +2745,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 126,
@@ -2392,7 +2767,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 127,
@@ -2411,7 +2789,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 128,
@@ -2430,7 +2811,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 129,
@@ -2449,7 +2833,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 130,
@@ -2468,7 +2855,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "เขียว",
     "note": "",
-    "legacyPhotoRef": "ประนตเหง้าพรมมินทร์.JPG"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 131,
@@ -2487,7 +2877,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 132,
@@ -2506,7 +2899,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 133,
@@ -2525,7 +2921,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 134,
@@ -2544,7 +2943,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 135,
@@ -2563,7 +2965,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 136,
@@ -2582,7 +2987,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 137,
@@ -2601,7 +3009,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 138,
@@ -2620,7 +3031,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 139,
@@ -2639,7 +3053,10 @@ export const PATIENTS_SEED = [
     "province": "จ.นครสวรรค์",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 140,
@@ -2658,7 +3075,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 141,
@@ -2677,7 +3097,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 142,
@@ -2696,7 +3119,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 143,
@@ -2715,7 +3141,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 144,
@@ -2734,7 +3163,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 145,
@@ -2753,7 +3185,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 146,
@@ -2772,7 +3207,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 147,
@@ -2791,7 +3229,10 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "",
     "note": "",
-    "legacyPhotoRef": ""
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   },
   {
     "seqNo": 148,
@@ -2810,6 +3251,9 @@ export const PATIENTS_SEED = [
     "province": "จ.สุพรรณบุรี",
     "colorGroup": "เขียว",
     "note": "",
-    "legacyPhotoRef": "https://drive.google.com/file/d/1uDxW0q_hrISZjXk0ukxbWF-ldFNKzlf7/view?usp=drive_link"
+    "legacyPhotoRef": "",
+    "isDeceased": false,
+    "isIncarcerated": false,
+    "isOutsideArea": false
   }
 ];

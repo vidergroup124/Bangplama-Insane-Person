@@ -1,4 +1,5 @@
 import './styles/main.css';
+import logoUrl from './assets/logo-bangplama.jpg';
 import { el, clearNode } from './utils/helpers.js';
 import { dataService } from './services/dataService.js';
 import { renderLoginView } from './ui/loginView.js';
@@ -102,6 +103,19 @@ const state = {
   logs: [],
   editingPatient: null,
   prefillQuery: '',
+  searchState: {
+    queryText: '',
+    colorFilter: 'ALL',
+    subdistrictFilter: 'ALL',
+    sortMode: 'seq',
+    viewMode: 'standard',
+    statusGroupView: 'overview',
+    includeDeceased: false,
+    includeIncarcerated: false,
+    includeOutsideArea: false,
+    includeRecovered: false,
+  },
+  adminSubTab: 'logs',
   unsubscribers: [],
 };
 
@@ -151,9 +165,9 @@ function startSubscriptions() {
 
 async function handleDeletePatient(patient) {
   const confirmed = await openConfirmDialog({
-    title: 'ยืนยันการลบข้อมูลบุคคลวิกลจริต',
-    message: `ต้องการลบข้อมูลของ "${patient.fullName || 'ไม่ระบุชื่อ'}" (เลขบัตร: ${patient.nationalId || '-'}) ออกจากระบบใช่หรือไม่? การลบจะถูกบันทึกไว้ในประวัติผู้ดูแลระบบ`,
-    confirmLabel: 'ยืนยันลบข้อมูล',
+    title: '⚠️ คุณแน่ใจใช่ไหมว่าจะลบข้อมูลนี้?',
+    message: `คุณแน่ใจใช่ไหมว่าจะลบข้อมูลของ "${patient.fullName || 'ไม่ระบุชื่อ'}" (เลขบัตร: ${patient.nationalId || '-'}) ออกจากระบบ? (การลบจะถูกบันทึกไว้ในประวัติแอดมินและกู้คืนได้ภายหลัง)`,
+    confirmLabel: 'ใช่, ยืนยันลบข้อมูล',
     danger: true,
   });
 
@@ -214,7 +228,11 @@ function renderApp() {
       el(
         'div',
         { class: 'brand-block' },
-        el('div', { class: 'brand-icon', 'aria-hidden': 'true' }, '🛡️'),
+        el(
+          'div',
+          { class: 'brand-icon' },
+          el('img', { src: logoUrl, alt: 'ตรา สภ.บางปลาม้า', class: 'brand-logo-img' })
+        ),
         el(
           'div',
           {},
@@ -255,6 +273,19 @@ function renderApp() {
               state.logs = [];
               state.officers = [];
               state.editingPatient = null;
+              state.searchState = {
+                queryText: '',
+                colorFilter: 'ALL',
+                subdistrictFilter: 'ALL',
+                sortMode: 'seq',
+                viewMode: 'standard',
+                statusGroupView: 'overview',
+                includeDeceased: false,
+                includeIncarcerated: false,
+                includeOutsideArea: false,
+                includeRecovered: false,
+              };
+              state.adminSubTab = 'logs';
               renderApp();
               showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
             },
@@ -327,6 +358,7 @@ function renderApp() {
     viewNode = renderSearchView({
       patients: state.patients,
       isAdmin,
+      searchState: state.searchState,
       onSelectDetail: (p) => {
         openPatientDetailDialog(p, {
           isAdmin,
@@ -376,6 +408,10 @@ function renderApp() {
       logs: state.logs,
       officers: state.officers,
       patients: state.patients,
+      initialSubTab: state.adminSubTab,
+      onSubTabChange: (tab) => {
+        state.adminSubTab = tab;
+      },
     });
   }
 

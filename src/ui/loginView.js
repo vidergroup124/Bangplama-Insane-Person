@@ -1,6 +1,7 @@
 // หน้าจอเข้าสู่ระบบ สภ.บางปลาม้า (ตำรวจใช้เบอร์โทรศัพท์ + รหัสโรงพัก / แอดมินใช้บัญชีแอดมิน)
 import { el } from '../utils/helpers.js';
 import { dataService } from '../services/dataService.js';
+import logoUrl from '../assets/logo-bangplama.jpg';
 
 export function renderLoginView({ onLoginSuccess }) {
   const errorBox = el('div', {
@@ -128,7 +129,11 @@ export function renderLoginView({ onLoginSuccess }) {
       el(
         'header',
         { class: 'login-header' },
-        el('div', { class: 'police-crest', 'aria-hidden': 'true' }, '🛡️'),
+        el(
+          'div',
+          { class: 'police-crest' },
+          el('img', { src: logoUrl, alt: 'ตรา สภ.บางปลาม้า', class: 'crest-img' })
+        ),
         el('h1', { id: 'login-heading' }, 'สถานีตำรวจภูธรบางปลาม้า'),
         el('p', {}, 'ระบบตรวจสอบและจัดการข้อมูลบุคคลวิกลจริต')
       ),

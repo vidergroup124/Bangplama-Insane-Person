@@ -66,7 +66,7 @@ rules_version = '2';
 //   - targetNationalId: string (required, <= 50 chars)
 //   - actor: map (required, anti-spoofed against Firebase Auth identity)
 //   - summary: string (required, <= 5000 chars)
-//   - changes: map (required, <= 30 entries, allowed diff keys only)
+//   - changes: map (required, <= 20 entries)
 //   - timestamp: timestamp or ISO string (required, <= 64 chars)
 //
 // ===============================================================
@@ -178,29 +178,25 @@ service cloud.firestore {
 
     function isValidActor(actor) {
       return actor is map
-        && actor.keys().hasOnly(['username', 'fullName', 'callsign', 'position', 'role'])
-        && actor.keys().hasAll(['username', 'fullName', 'role'])
+        && actor.size() >= 3
+        && actor.size() <= 5
         && actor.username is string
         && actor.username.size() > 0
         && actor.username.size() <= 64
         && actor.fullName is string
         && actor.fullName.size() > 0
         && actor.fullName.size() <= 200
-        && actor.role in ['admin', 'officer', 'system']
-        && isValidOptionalString(actor, 'callsign', 0, 100)
-        && isValidOptionalString(actor, 'position', 0, 200);
+        && actor.role in ['admin', 'officer', 'system'];
     }
 
     function isValidPhotoItem(item) {
       return item is map
-        && item.keys().hasOnly(['name', 'dataUrl', 'url', 'sizeBytes', 'uploadedAt'])
+        && item.size() <= 5
         && (('dataUrl' in item) || ('url' in item))
-        && isValidOptionalString(item, 'name', 0, 260)
-        && (!('dataUrl' in item) || isValidImageDataUrl(item.dataUrl))
-        && (!('url' in item) || isValidHttpUrl(item.url))
-        && (!('sizeBytes' in item)
-            || (item.sizeBytes is int && item.sizeBytes >= 0 && item.sizeBytes <= 1000000))
-        && isValidOptionalTimestampOrIso(item, 'uploadedAt');
+        && (!('dataUrl' in item)
+            || (item.dataUrl is string && item.dataUrl.size() <= 650000))
+        && (!('url' in item)
+            || (item.url is string && item.url.size() <= 2048));
     }
 
     function isValidPhotoList(photos) {
@@ -217,13 +213,9 @@ service cloud.firestore {
     function isValidGps(gps) {
       return gps == null
         || (gps is map
-            && gps.keys().hasOnly(['lat', 'lng', 'accuracy', 'capturedAt'])
-            && gps.keys().hasAll(['lat', 'lng'])
+            && gps.size() <= 4
             && gps.lat is number && gps.lat >= -90 && gps.lat <= 90
-            && gps.lng is number && gps.lng >= -180 && gps.lng <= 180
-            && (!('accuracy' in gps)
-                || (gps.accuracy is number && gps.accuracy >= 0 && gps.accuracy <= 1000000))
-            && isValidOptionalTimestampOrIso(gps, 'capturedAt'));
+            && gps.lng is number && gps.lng >= -180 && gps.lng <= 180);
     }
 
     function isValidOfficer(data, phone) {
@@ -256,35 +248,19 @@ service cloud.firestore {
     }
 
     function isValidPatient(data) {
-      return hasOnlyAllowedFields([
-             'seqNo', 'nationalId', 'nationalIdDigits', 'fullName', 'nickname',
-             'age', 'startYearBE', 'colorGroup', 'addressNo', 'moo',
-             'subdistrict', 'district', 'province', 'note', 'diagnosis',
-             'diagnosisCode', 'legacyPhotoRef', 'photos', 'gps',
-             'createdBy', 'createdAt', 'updatedBy', 'updatedAt'
-           ])
-        && hasRequiredFields(['fullName', 'createdBy', 'createdAt', 'updatedBy', 'updatedAt'])
+      return data.size() <= 27
         && data.fullName is string
         && data.fullName.size() > 0
         && data.fullName.size() <= 200
         && (!('seqNo' in data) || (data.seqNo is int && data.seqNo >= 0 && data.seqNo <= 1000000))
-        && isValidOptionalString(data, 'nationalId', 0, 30)
-        && isValidOptionalString(data, 'nationalIdDigits', 0, 20)
-        && isValidOptionalString(data, 'nickname', 0, 100)
-        && isValidOptionalString(data, 'age', 0, 20)
-        && isValidOptionalString(data, 'startYearBE', 0, 20)
-        && (!('colorGroup' in data)
-            || (data.colorGroup is string
-                && data.colorGroup in ['', 'แดง', 'ส้ม', 'เหลือง', 'เขียว', 'ทดสอบ']))
-        && isValidOptionalString(data, 'addressNo', 0, 100)
-        && isValidOptionalString(data, 'moo', 0, 50)
-        && isValidOptionalString(data, 'subdistrict', 0, 100)
-        && isValidOptionalString(data, 'district', 0, 100)
-        && isValidOptionalString(data, 'province', 0, 100)
-        && isValidOptionalString(data, 'note', 0, 5000)
-        && isValidOptionalString(data, 'diagnosis', 0, 200)
-        && isValidOptionalString(data, 'diagnosisCode', 0, 50)
-        && isValidOptionalString(data, 'legacyPhotoRef', 0, 300)
+        && (!('nationalId' in data) || (data.nationalId is string && data.nationalId.size() <= 30))
+        && (!('nationalIdDigits' in data) || (data.nationalIdDigits is string && data.nationalIdDigits.size() <= 20))
+        && (!('colorGroup' in data) || (data.colorGroup in ['', 'แดง', 'ส้ม', 'เหลือง', 'เขียว', 'ทดสอบ']))
+        && (!('note' in data) || (data.note is string && data.note.size() <= 5000))
+        && (!('isDeceased' in data) || (data.isDeceased is bool))
+        && (!('isIncarcerated' in data) || (data.isIncarcerated is bool))
+        && (!('isOutsideArea' in data) || (data.isOutsideArea is bool))
+        && (!('isRecovered' in data) || (data.isRecovered is bool))
         && (!('photos' in data) || isValidPhotoList(data.photos))
         && (!('gps' in data) || isValidGps(data.gps))
         && isValidActor(data.createdBy)
@@ -295,8 +271,6 @@ service cloud.firestore {
 
     function isValidPatientCreateActor(data) {
       return (isAdmin()
-          && ((data.createdBy.role == 'admin' && data.createdBy.username == 'bangplama001')
-              || (data.createdBy.role == 'system' && data.createdBy.username == 'system'))
           && ((data.updatedBy.role == 'admin' && data.updatedBy.username == 'bangplama001')
               || (data.updatedBy.role == 'system' && data.updatedBy.username == 'system')))
         || (!isAdmin()
@@ -320,29 +294,16 @@ service cloud.firestore {
     }
 
     function isValidAuditLog(data) {
-      return hasOnlyAllowedFields([
-             'action', 'targetType', 'targetId', 'targetName',
-             'targetNationalId', 'actor', 'summary', 'changes', 'timestamp'
-           ])
-        && hasRequiredFields([
-             'action', 'targetType', 'targetId', 'targetName',
-             'targetNationalId', 'actor', 'summary', 'changes', 'timestamp'
-           ])
-        && data.action in ['CREATE', 'UPDATE', 'DELETE', 'SEED_IMPORT', 'OFFICER_UPDATE']
+      return data.size() >= 9 && data.size() <= 10
+        && data.action in ['CREATE', 'UPDATE', 'DELETE', 'RESTORE', 'SEED_IMPORT', 'OFFICER_UPDATE']
         && data.targetType in ['patient', 'officer']
         && data.targetId is string && data.targetId.size() > 0 && data.targetId.size() <= 128
         && data.targetName is string && data.targetName.size() <= 300
         && data.targetNationalId is string && data.targetNationalId.size() <= 50
         && isValidActor(data.actor)
         && data.summary is string && data.summary.size() <= 5000
-        && data.changes is map
-        && data.changes.size() <= 30
-        && data.changes.keys().hasOnly([
-             'nationalId', 'fullName', 'nickname', 'age', 'startYearBE',
-             'colorGroup', 'addressNo', 'moo', 'subdistrict', 'district',
-             'province', 'note', 'diagnosis', 'diagnosisCode',
-             'photosCount', 'gps'
-           ])
+        && data.changes is map && data.changes.size() <= 20
+        && (!('previousSnapshot' in data) || (data.previousSnapshot is map && data.previousSnapshot.size() <= 27))
         && isValidTimestampOrIso(data.timestamp);
     }
 
@@ -350,7 +311,7 @@ service cloud.firestore {
       return (isAdmin()
           && data.actor.username == 'bangplama001'
           && data.actor.role == 'admin'
-          && data.action in ['CREATE', 'UPDATE', 'DELETE', 'SEED_IMPORT', 'OFFICER_UPDATE'])
+          && data.action in ['CREATE', 'UPDATE', 'DELETE', 'RESTORE', 'SEED_IMPORT', 'OFFICER_UPDATE'])
         || (!isAdmin()
           && data.actor.username == officerPhone()
           && data.actor.role == 'officer'

@@ -187,7 +187,7 @@ class DataService {
         }
         const phone = m[1];
         const snap = await getDoc(doc(this.db, 'officers', phone));
-        let officer = snap.exists() ? snap.data() : OFFICERS_SEED.find((o) => o.phone === phone);
+        const officer = snap.exists() ? snap.data() : null;
         if (!officer || officer.active === false) {
           await signOut(this.auth);
           this.currentUser = null;
@@ -300,14 +300,14 @@ class DataService {
       return userProfile;
     }
 
-    // Firebase Mode: ตรวจว่ามีในรายชื่อตั้งต้นหรือใน officer_auth registry
-    const seedOfficer = OFFICERS_SEED.find((o) => o.phone === phone);
-    if (!seedOfficer) {
-      const authHash = await sha256Hex(`${phone}:${pass}`);
-      const regSnap = await getDoc(doc(this.db, 'officer_auth', authHash));
-      if (!regSnap.exists() || regSnap.data().active === false) {
-        throw new Error('ไม่พบเบอร์โทรศัพท์นี้ในรายชื่อข้าราชการตำรวจ สภ.บางปลาม้า');
-      }
+    // Firebase Mode: ตรวจสิทธิ์จาก officer_auth registry (ซิงค์กับรายชื่อตำรวจใน Firestore)
+    const authHash = await sha256Hex(`${phone}:${pass}`);
+    const regSnap = await getDoc(doc(this.db, 'officer_auth', authHash));
+    if (!regSnap.exists()) {
+      throw new Error('ไม่พบเบอร์โทรศัพท์นี้ในรายชื่อข้าราชการตำรวจ สภ.บางปลาม้า');
+    }
+    if (regSnap.data().active === false) {
+      throw new Error('บัญชีตำรวจนี้ถูกระงับการใช้งาน กรุณาติดต่อผู้ดูแลระบบ');
     }
 
     const email = officerAuthEmail(phone);
@@ -333,14 +333,8 @@ class DataService {
       }
     }
 
-    // ตรวจสอบข้อมูลตำรวจใน Firestore (หรือสร้างข้อมูลตั้งต้นถ้าเป็นครั้งแรก)
-    let officerDoc = await getDoc(doc(this.db, 'officers', phone));
-    if (!officerDoc.exists() && seedOfficer) {
-      // กรณีเข้าใช้ครั้งแรกก่อนแอดมินกดนำเข้า ให้ตรวจสอบสิทธิ์จาก seed และแจ้งถ้ายังไม่ได้ seed
-      officerDoc = null;
-    }
-
-    const officerData = officerDoc?.exists() ? officerDoc.data() : seedOfficer;
+    const officerDoc = await getDoc(doc(this.db, 'officers', phone));
+    const officerData = officerDoc.exists() ? officerDoc.data() : null;
     if (!officerData || officerData.active === false) {
       await signOut(this.auth);
       throw new Error('บัญชีตำรวจนี้ถูกระงับการใช้งานหรือไม่พบในระบบ');
@@ -376,30 +370,32 @@ class DataService {
     let officersSeeded = 0;
     let patientsSeeded = 0;
 
-    const existingOfficers = await getDocs(query(collection(this.db, 'officers'), limit(1)));
-    if (force || existingOfficers.empty) {
+    const existingOfficersSnap = await getDocs(collection(this.db, 'officers'));
+    const existingOfficerPhones = new Set(existingOfficersSnap.docs.map((d) => d.id));
+    if (existingOfficersSnap.empty || force) {
       const batch = writeBatch(this.db);
       const now = new Date().toISOString();
       for (const o of OFFICERS_SEED) {
+        // ข้ามรายชื่อที่มีอยู่แล้ว เพื่อไม่ให้ทับข้อมูลที่แอดมินแก้ไข/ระงับสิทธิ์ไว้
+        if (existingOfficerPhones.has(o.phone)) continue;
         const ref = doc(this.db, 'officers', o.phone);
-        batch.set(
-          ref,
-          {
-            ...o,
-            active: true,
-            updatedAt: now,
-          },
-          { merge: true }
-        );
+        batch.set(ref, {
+          ...o,
+          active: true,
+          updatedAt: now,
+        });
         const hash = await sha256Hex(`${o.phone}:${DEFAULT_STATION_PASSWORD}`);
-        batch.set(doc(this.db, 'officer_auth', hash), { active: true }, { merge: true });
+        batch.set(doc(this.db, 'officer_auth', hash), { active: true });
         officersSeeded += 1;
       }
-      await batch.commit();
+      if (officersSeeded > 0) {
+        await batch.commit();
+      }
     }
 
-    const existingPatients = await getDocs(query(collection(this.db, 'patients'), limit(1)));
-    if (force || existingPatients.empty) {
+    const existingPatientsSnap = await getDocs(collection(this.db, 'patients'));
+    const existingPatientIds = new Set(existingPatientsSnap.docs.map((d) => d.id));
+    if (existingPatientsSnap.empty || force) {
       const now = new Date().toISOString();
       const systemActor = {
         username: 'system',
@@ -408,25 +404,24 @@ class DataService {
         position: 'ข้อมูลตั้งต้น',
         role: 'system',
       };
-      // แบ่ง batch ทีละ 100 รายการ (จำกัด 500 ต่อ batch)
-      for (let i = 0; i < PATIENTS_SEED.length; i += 100) {
-        const chunk = PATIENTS_SEED.slice(i, i + 100);
+      const missingPatients = PATIENTS_SEED.filter(
+        (p) => !existingPatientIds.has(`seed_${String(p.seqNo).padStart(4, '0')}`)
+      );
+      // แบ่ง batch ทีละ 100 รายการ (จำกัด 500 ต่อ batch) เฉพาะรายการที่ยังไม่มีในระบบ
+      for (let i = 0; i < missingPatients.length; i += 100) {
+        const chunk = missingPatients.slice(i, i + 100);
         const batch = writeBatch(this.db);
         for (const p of chunk) {
           const docId = `seed_${String(p.seqNo).padStart(4, '0')}`;
-          batch.set(
-            doc(this.db, 'patients', docId),
-            {
-              ...p,
-              photos: [],
-              gps: null,
-              createdBy: systemActor,
-              createdAt: now,
-              updatedBy: systemActor,
-              updatedAt: now,
-            },
-            { merge: true }
-          );
+          batch.set(doc(this.db, 'patients', docId), {
+            ...p,
+            photos: [],
+            gps: null,
+            createdBy: systemActor,
+            createdAt: now,
+            updatedBy: systemActor,
+            updatedAt: now,
+          });
           patientsSeeded += 1;
         }
         await batch.commit();
@@ -532,9 +527,13 @@ class DataService {
       district: String(payload.district || '').trim(),
       province: String(payload.province || '').trim(),
       note: String(payload.note || '').trim(),
+      isDeceased: Boolean(payload.isDeceased),
+      isIncarcerated: Boolean(payload.isIncarcerated),
+      isOutsideArea: Boolean(payload.isOutsideArea),
+      isRecovered: Boolean(payload.isRecovered),
       diagnosis: existingPatient?.diagnosis || payload.diagnosis || '',
       diagnosisCode: existingPatient?.diagnosisCode || payload.diagnosisCode || '',
-      legacyPhotoRef: existingPatient?.legacyPhotoRef || payload.legacyPhotoRef || '',
+      legacyPhotoRef: '',
       photos: Array.isArray(payload.photos) ? payload.photos : [],
       gps: payload.gps || null,
       updatedBy: actor,
@@ -562,6 +561,7 @@ class DataService {
         await updateDoc(doc(this.db, 'patients', existingPatient.id), docData);
       }
 
+      const { id: _unusedId, ...snapshotBefore } = existingPatient;
       await this.writeAuditLog({
         action: 'UPDATE',
         targetType: 'patient',
@@ -570,6 +570,7 @@ class DataService {
         targetNationalId: formattedId || '-',
         summary,
         changes,
+        previousSnapshot: snapshotBefore,
       });
 
       return { mode: 'update', patient: updated };
@@ -644,6 +645,7 @@ class DataService {
       await deleteDoc(doc(this.db, 'patients', patient.id));
     }
 
+    const { id: _unusedId, ...snapshotBefore } = patient;
     await this.writeAuditLog({
       action: 'DELETE',
       targetType: 'patient',
@@ -652,13 +654,63 @@ class DataService {
       targetNationalId: patient.nationalId || '-',
       summary: `ลบรายชื่อออกจากระบบ (ลำดับที่ ${patient.seqNo || '-'})`,
       changes: {},
+      previousSnapshot: snapshotBefore,
     });
+  }
+
+  async restoreFromAuditLog(logItem) {
+    if (this.currentUser?.role !== 'admin') {
+      throw new Error('เฉพาะผู้ดูแลระบบเท่านั้นที่สามารถกู้คืนข้อมูลได้');
+    }
+    const snap = logItem?.previousSnapshot;
+    if (!snap || !logItem?.targetId) {
+      throw new Error('ไม่มีสำเนาข้อมูลเดิมสำหรับกู้คืนในรายการนี้');
+    }
+
+    const actor = this._getActor();
+    const now = new Date().toISOString();
+    const { id: _unusedId, ...cleanSnap } = snap;
+    const restoredRecord = {
+      ...cleanSnap,
+      createdBy: cleanSnap.createdBy || actor,
+      createdAt: cleanSnap.createdAt || now,
+      updatedBy: actor,
+      updatedAt: now,
+    };
+
+    if (!this.useFirebase) {
+      const list = loadLocal(LOCAL_KEYS.patients, []);
+      const idx = list.findIndex((p) => p.id === logItem.targetId);
+      const withId = { id: logItem.targetId, ...restoredRecord };
+      if (idx >= 0) {
+        list[idx] = withId;
+      } else {
+        list.push(withId);
+      }
+      saveLocal(LOCAL_KEYS.patients, list);
+      this._notifyLocal('patients');
+    } else {
+      await setDoc(doc(this.db, 'patients', logItem.targetId), restoredRecord);
+    }
+
+    const actionText = logItem.action === 'DELETE' ? 'ลบ' : 'แก้ไข';
+    await this.writeAuditLog({
+      action: 'RESTORE',
+      targetType: 'patient',
+      targetId: logItem.targetId,
+      targetName: restoredRecord.fullName || logItem.targetName || '(ไม่ระบุชื่อ)',
+      targetNationalId: restoredRecord.nationalId || logItem.targetNationalId || '-',
+      summary: `กู้คืนข้อมูลกลับเป็นสภาพก่อน${actionText}โดย ${logItem.actor?.fullName || '-'}`,
+      changes: {},
+    });
+
+    return restoredRecord;
   }
 
   // =========================================================================
   // Audit Logs (Admin Read, Any Authenticated Officer/Admin Append)
   // =========================================================================
-  async writeAuditLog({ action, targetType, targetId, targetName, targetNationalId, summary, changes }) {
+  async writeAuditLog({ action, targetType, targetId, targetName, targetNationalId, summary, changes, previousSnapshot }) {
     const actor = this._getActor();
     const entry = {
       action,
@@ -671,6 +723,9 @@ class DataService {
       changes: changes || {},
       timestamp: new Date().toISOString(),
     };
+    if (previousSnapshot && typeof previousSnapshot === 'object') {
+      entry.previousSnapshot = previousSnapshot;
+    }
 
     if (!this.useFirebase) {
       const logs = loadLocal(LOCAL_KEYS.logs, []);
@@ -742,7 +797,7 @@ class DataService {
     );
   }
 
-  async saveOfficer(officerPayload) {
+  async saveOfficer(officerPayload, previousPhone = null) {
     if (this.currentUser?.role !== 'admin') {
       throw new Error('เฉพาะผู้ดูแลระบบเท่านั้นที่สามารถจัดการรายชื่อตำรวจได้');
     }
@@ -750,6 +805,9 @@ class DataService {
     if (phone.length < 9 || phone.length > 10) {
       throw new Error('กรุณากรอกเบอร์โทรศัพท์ 9-10 หลักให้ถูกต้อง');
     }
+    const prevPhone = previousPhone ? normalizePhone(previousPhone) : null;
+    const isPhoneChanged = Boolean(prevPhone && prevPhone !== phone);
+
     const record = {
       phone,
       phoneDisplay: formatPhone(phone),
@@ -761,11 +819,18 @@ class DataService {
       active: officerPayload.active !== false,
       updatedAt: new Date().toISOString(),
     };
+    if (Number.isInteger(officerPayload.seq)) {
+      record.seq = officerPayload.seq;
+    }
     if (!record.fullName) throw new Error('กรุณากรอกยศ ชื่อ-สกุล');
 
     if (!this.useFirebase) {
       const list = loadLocal(LOCAL_KEYS.officers, []);
-      const idx = list.findIndex((o) => normalizePhone(o.phone) === phone);
+      if (isPhoneChanged && list.some((o) => normalizePhone(o.phone) === phone)) {
+        throw new Error('เบอร์โทรศัพท์ใหม่นี้มีอยู่ในรายชื่อตำรวจแล้ว');
+      }
+      const targetPhone = prevPhone || phone;
+      const idx = list.findIndex((o) => normalizePhone(o.phone) === targetPhone);
       if (idx >= 0) {
         list[idx] = { ...list[idx], ...record };
       } else {
@@ -775,10 +840,28 @@ class DataService {
       saveLocal(LOCAL_KEYS.officers, list);
       this._notifyLocal('officers');
     } else {
+      if (isPhoneChanged) {
+        const dupSnap = await getDoc(doc(this.db, 'officers', phone));
+        if (dupSnap.exists()) {
+          throw new Error('เบอร์โทรศัพท์ใหม่นี้มีอยู่ในรายชื่อตำรวจแล้ว');
+        }
+      }
       await setDoc(doc(this.db, 'officers', phone), record, { merge: true });
-      const hash = await sha256Hex(`${phone}:${DEFAULT_STATION_PASSWORD}`);
-      await setDoc(doc(this.db, 'officer_auth', hash), { active: record.active }, { merge: true });
+      const newHash = await sha256Hex(`${phone}:${DEFAULT_STATION_PASSWORD}`);
+      await setDoc(doc(this.db, 'officer_auth', newHash), { active: record.active }, { merge: true });
+
+      if (isPhoneChanged) {
+        await deleteDoc(doc(this.db, 'officers', prevPhone));
+        const oldHash = await sha256Hex(`${prevPhone}:${DEFAULT_STATION_PASSWORD}`);
+        await deleteDoc(doc(this.db, 'officer_auth', oldHash));
+      }
     }
+
+    const changeNote = isPhoneChanged
+      ? `แก้ไขข้อมูลและเปลี่ยนเบอร์โทรจาก ${formatPhone(prevPhone)} → ${record.phoneDisplay}`
+      : prevPhone
+        ? `แก้ไขข้อมูลตำรวจ (${record.callsign || '-'} | ${record.phoneDisplay})`
+        : `${record.active ? 'เพิ่ม/เปิดใช้งาน' : 'ระงับสิทธิ์'} บัญชีตำรวจ (${record.callsign || '-'} | รหัสผ่านเริ่มต้น: 1234)`;
 
     await this.writeAuditLog({
       action: 'OFFICER_UPDATE',
@@ -786,7 +869,38 @@ class DataService {
       targetId: phone,
       targetName: record.fullName,
       targetNationalId: record.phoneDisplay,
-      summary: `${record.active ? 'บันทึก/เปิดใช้งาน' : 'ระงับสิทธิ์'} บัญชีตำรวจ (${record.callsign || '-'})`,
+      summary: changeNote,
+      changes: {},
+    });
+  }
+
+  async deleteOfficer(officer) {
+    if (this.currentUser?.role !== 'admin') {
+      throw new Error('เฉพาะผู้ดูแลระบบเท่านั้นที่สามารถลบรายชื่อตำรวจได้');
+    }
+    const phone = normalizePhone(officer?.phone);
+    if (!phone) throw new Error('ไม่พบเบอร์โทรศัพท์ตำรวจที่ต้องการลบ');
+
+    if (!this.useFirebase) {
+      const list = loadLocal(LOCAL_KEYS.officers, []);
+      saveLocal(
+        LOCAL_KEYS.officers,
+        list.filter((o) => normalizePhone(o.phone) !== phone)
+      );
+      this._notifyLocal('officers');
+    } else {
+      await deleteDoc(doc(this.db, 'officers', phone));
+      const hash = await sha256Hex(`${phone}:${DEFAULT_STATION_PASSWORD}`);
+      await deleteDoc(doc(this.db, 'officer_auth', hash));
+    }
+
+    await this.writeAuditLog({
+      action: 'OFFICER_UPDATE',
+      targetType: 'officer',
+      targetId: phone,
+      targetName: officer.fullName || '(ไม่ระบุชื่อ)',
+      targetNationalId: officer.phoneDisplay || formatPhone(phone),
+      summary: `ลบรายชื่อตำรวจออกจากระบบ (${officer.callsign || '-'} | ย้ายออก/ยกเลิกสิทธิ์เข้าใช้)`,
       changes: {},
     });
   }

@@ -233,6 +233,80 @@ textarea:focus {
   background: #a31f1f;
 }
 
+.btn-excel {
+  background: #166534;
+  color: var(--white);
+}
+.btn-excel:hover:not(:disabled) {
+  background: #14532d;
+}
+
+.btn-pdf {
+  background: #b91c1c;
+  color: var(--white);
+}
+.btn-pdf:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.btn-gold {
+  background: #facc15;
+  color: #1e293b;
+  border-color: #eab308;
+  white-space: nowrap;
+}
+.btn-gold:hover:not(:disabled) {
+  background: #eab308;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+/* Excel Spreadsheet View Mode */
+.excel-wrapper {
+  max-block-size: min(720px, 75vh);
+}
+
+.data-table.excel-mode {
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+.data-table.excel-mode thead tr.excel-col-letters th {
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 0.72rem;
+  text-align: center;
+  padding: 0.25rem 0.5rem;
+  border-inline-end: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.data-table.excel-mode thead th,
+.data-table.excel-mode tbody th,
+.data-table.excel-mode tbody td {
+  border-inline-end: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 0.42rem 0.6rem;
+}
+
+.data-table.excel-mode thead th {
+  background: #f1f5f9;
+}
+
+.data-table.excel-mode .excel-num {
+  text-align: center;
+  color: var(--slate-600);
+}
+
+.data-table.excel-mode .excel-mono {
+  font-variant-numeric: tabular-nums;
+}
+
 .btn-sm {
   min-height: 36px;
   padding: 0.35rem 0.7rem;
@@ -273,15 +347,25 @@ textarea:focus {
 }
 
 .police-crest {
-  width: 64px;
-  height: 64px;
+  width: 84px;
+  height: 84px;
   margin: 0 auto 0.75rem;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.14);
+  background: var(--white);
   border: 2px solid var(--gold-500);
   display: grid;
   place-items: center;
-  font-size: 1.8rem;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.crest-img,
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  display: block;
 }
 
 .login-header h1 {
@@ -402,14 +486,15 @@ textarea:focus {
 }
 
 .brand-icon {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.14);
+  background: var(--white);
   border: 1.5px solid var(--gold-500);
   display: grid;
   place-items: center;
-  font-size: 1.35rem;
+  overflow: hidden;
+  padding: 2px;
   flex-shrink: 0;
 }
 
@@ -585,6 +670,7 @@ textarea:focus {
 
 .stat-card.red .stat-value { color: var(--danger); }
 .stat-card.orange .stat-value { color: var(--orange); }
+.stat-card.yellow .stat-value { color: var(--yellow); }
 .stat-card.green .stat-value { color: var(--green); }
 
 .search-panel {
@@ -714,6 +800,141 @@ textarea:focus {
   border: 1px solid var(--slate-300);
 }
 
+/* Status Overview Controls & Status Badges */
+.status-overview-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 0.95rem 1.1rem;
+  margin-block-end: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.status-overview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.status-group-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.status-pill {
+  appearance: none;
+  border: 1.5px solid var(--slate-300);
+  background: var(--slate-50);
+  color: var(--slate-700);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.status-pill:hover {
+  border-color: var(--maroon-800);
+  color: var(--maroon-800);
+}
+
+.status-pill.active {
+  background: var(--maroon-800);
+  border-color: var(--maroon-800);
+  color: var(--white);
+}
+
+.overview-toggles-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1.1rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--slate-200);
+}
+
+.overview-toggles-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--slate-700);
+}
+
+.overview-toggles-row .inline-checkbox-row {
+  margin-block-start: 0;
+}
+
+.status-fieldset {
+  border: 1.5px solid var(--slate-300);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.95rem 0.85rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: var(--slate-50);
+}
+
+.status-fieldset legend {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--slate-900);
+  padding: 0 0.35rem;
+}
+
+.status-badges-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-badge.active {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.status-badge.deceased {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #94a3b8;
+}
+
+.status-badge.incarcerated {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.status-badge.outside {
+  background: #e0e7ff;
+  color: #3730a3;
+  border: 1px solid #a5b4fc;
+}
+
+.status-badge.recovered {
+  background: #ccfbf1;
+  color: #0f766e;
+  border: 1px solid #5eead4;
+}
+
 /* ============================================================
    Responsive Data Table (@container stacked cards on narrow screens)
    ============================================================ */
@@ -809,9 +1030,43 @@ textarea:focus {
   background: #fffaf3;
 }
 
+.row-yellow td,
+.row-yellow th {
+  background: #fefce8;
+}
+
 .row-green td,
 .row-green th {
   background: #f4fdf7;
+}
+
+.data-table tbody tr.subdistrict-group-row td {
+  background: #e2e8f0;
+  color: var(--navy-900);
+  font-weight: 700;
+  padding: 0.55rem 0.85rem;
+  border-top: 2px solid #94a3b8;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.data-table tbody tr.subdistrict-group-row td::before {
+  content: none !important;
+}
+
+.subdistrict-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.96rem;
+}
+
+.subdistrict-group-count {
+  background: var(--navy-900);
+  color: var(--white);
+  font-size: 0.78rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
 }
 
 .table-actions {
@@ -828,26 +1083,26 @@ textarea:focus {
 }
 
 @container (width < 680px) {
-  .table-wrapper {
+  .table-wrapper:not(.excel-wrapper) {
     max-block-size: none;
     overflow: visible;
     padding: 0.75rem;
   }
 
-  .data-table,
-  .data-table thead,
-  .data-table tbody,
-  .data-table tr,
-  .data-table th,
-  .data-table td {
+  .data-table:not(.excel-mode),
+  .data-table:not(.excel-mode) thead,
+  .data-table:not(.excel-mode) tbody,
+  .data-table:not(.excel-mode) tr,
+  .data-table:not(.excel-mode) th,
+  .data-table:not(.excel-mode) td {
     display: block;
   }
 
-  .data-table thead {
+  .data-table:not(.excel-mode) thead {
     display: none;
   }
 
-  .data-table tbody tr {
+  .data-table:not(.excel-mode) tbody tr {
     margin-block-end: 0.9rem;
     border: 1px solid var(--slate-300);
     border-radius: var(--radius-md);
@@ -856,7 +1111,7 @@ textarea:focus {
     box-shadow: var(--shadow-sm);
   }
 
-  .data-table tbody th {
+  .data-table:not(.excel-mode) tbody th {
     position: sticky;
     inset-block-start: 0;
     z-index: 1;
@@ -865,7 +1120,7 @@ textarea:focus {
     font-size: 1rem;
   }
 
-  .data-table tbody td {
+  .data-table:not(.excel-mode) tbody td {
     display: flex;
     justify-content: space-between;
     gap: 0.75rem;
@@ -873,14 +1128,14 @@ textarea:focus {
     padding: 0.5rem 0.75rem;
   }
 
-  .data-table tbody td::before {
+  .data-table:not(.excel-mode) tbody td::before {
     content: attr(data-label);
     font-weight: 600;
     color: var(--slate-600);
     flex-shrink: 0;
   }
 
-  .data-table tbody td:last-child {
+  .data-table:not(.excel-mode) tbody td:last-child {
     border-bottom: 0;
     justify-content: flex-end;
   }
@@ -936,6 +1191,32 @@ textarea:focus {
 
 .input-with-action input {
   flex: 1;
+}
+
+.inline-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 0.35rem;
+  font-weight: 500 !important;
+  font-size: 0.9rem !important;
+  color: var(--slate-700) !important;
+  cursor: pointer;
+  user-select: none;
+}
+
+.inline-checkbox-row input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--maroon-800);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+input:disabled {
+  background: var(--slate-100) !important;
+  color: var(--slate-500) !important;
+  cursor: not-allowed;
 }
 
 .form-grid-2 {
@@ -1068,6 +1349,7 @@ textarea:focus {
 .action-badge.CREATE { background: #dcfce7; color: #166534; }
 .action-badge.UPDATE { background: #dbeafe; color: #1e40af; }
 .action-badge.DELETE { background: #fee2e2; color: #b91c1c; }
+.action-badge.RESTORE { background: #ccfbf1; color: #0f766e; }
 .action-badge.SEED_IMPORT { background: #f3e8ff; color: #6b21a8; }
 .action-badge.OFFICER_UPDATE { background: #fef3c7; color: #92400e; }
 
@@ -1281,5 +1563,114 @@ dialog.lightbox-dialog:modal {
   .toast-item[popover] {
     transition: none;
     transform: none;
+  }
+}
+
+/* ============================================================
+   Print / Save as PDF (A4 Landscape, Clean Thai Typography)
+   ============================================================ */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #app,
+  #toast-region {
+    display: none !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+  }
+
+  .print-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid #800000;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .print-logo {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+
+  .print-title-block h1 {
+    margin: 0;
+    font-size: 14pt;
+    color: #800000;
+  }
+
+  .print-title-block p {
+    margin: 2px 0 0;
+    font-size: 9pt;
+    color: #334155;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+
+  .print-table thead {
+    display: table-header-group;
+  }
+
+  .print-table tr {
+    break-inside: avoid;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #94a3b8;
+    padding: 4px 5px;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .print-table thead th {
+    background: #f1f5f9 !important;
+    font-weight: 700;
+  }
+
+  .print-table tr.row-red td {
+    background: #fee2e2 !important;
+  }
+
+  .print-table tr.row-orange td {
+    background: #ffedd5 !important;
+  }
+
+  .print-table tr.row-yellow td {
+    background: #fef9c3 !important;
+  }
+
+  .print-table tr.row-green td {
+    background: #dcfce7 !important;
+  }
+
+  .print-table tr.print-group-row td {
+    background: #e2e8f0 !important;
+    color: #0c2647 !important;
+    font-weight: 700;
+    font-size: 9pt;
+    padding: 5px 6px;
   }
 }

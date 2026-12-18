@@ -1,5 +1,5 @@
 // Native <dialog> modals ตามแนวทาง modern-web-guidance (`dialog`)
-import { el, clearNode, formatThaiDateTime, getColorMeta } from '../utils/helpers.js';
+import { el, clearNode, formatThaiDateTime, getColorMeta, getPatientStatusLabels } from '../utils/helpers.js';
 
 function attachLightDismissFallback(dialog) {
   if ('closedBy' in HTMLDialogElement.prototype) return;
@@ -78,6 +78,7 @@ export function openPatientDetailDialog(patient, { isAdmin, onEdit, onDelete }) 
 
   clearNode(detailDialog);
   const colorMeta = getColorMeta(patient.colorGroup);
+  const statusBadges = getPatientStatusLabels(patient);
 
   const addressParts = [
     patient.addressNo ? `บ้านเลขที่ ${patient.addressNo}` : '',
@@ -95,6 +96,7 @@ export function openPatientDetailDialog(patient, { isAdmin, onEdit, onDelete }) 
     ['อายุ (ปี)', patient.age ? `${patient.age} ปี` : '-'],
     ['ปี พ.ศ. ที่เริ่มเป็น', patient.startYearBE || '-'],
     ['กลุ่มสีความรุนแรง', colorMeta.label],
+    ['สถานะปัจจุบัน', statusBadges],
     ['วินิจฉัยโรค / รหัส (จากไฟล์เดิม)', [patient.diagnosis, patient.diagnosisCode].filter(Boolean).join(' / ') || '-'],
     ['ที่อยู่ปัจจุบัน', addressParts.join(' ') || '-'],
     ['หมายเหตุ', patient.note || '-'],
@@ -104,16 +106,28 @@ export function openPatientDetailDialog(patient, { isAdmin, onEdit, onDelete }) 
     el(
       'div',
       { class: 'detail-grid' },
-      items.map(([label, val]) =>
-        el(
+      items.map(([label, val]) => {
+        let valueNode;
+        if (label === 'กลุ่มสีความรุนแรง') {
+          valueNode = el('div', { class: 'detail-value' }, el('span', { class: `color-badge ${colorMeta.key}` }, val));
+        } else if (label === 'สถานะปัจจุบัน') {
+          valueNode = el(
+            'div',
+            { class: 'detail-value status-badges-wrap' },
+            val.length
+              ? val.map((b) => el('span', { class: `status-badge ${b.key}` }, b.text))
+              : el('span', { class: 'status-badge active' }, '✅ ยังมีชีวิตในพื้นที่')
+          );
+        } else {
+          valueNode = el('div', { class: 'detail-value' }, val);
+        }
+        return el(
           'div',
           { class: 'detail-item' },
           el('div', { class: 'detail-label' }, label),
-          label === 'กลุ่มสีความรุนแรง'
-            ? el('div', { class: 'detail-value' }, el('span', { class: `color-badge ${colorMeta.key}` }, val))
-            : el('div', { class: 'detail-value' }, val)
-        )
-      )
+          valueNode
+        );
+      })
     ),
   ];
 
@@ -149,10 +163,12 @@ export function openPatientDetailDialog(patient, { isAdmin, onEdit, onDelete }) 
 
   // Photos Section
   const photos = Array.isArray(patient.photos) ? patient.photos : [];
-  if (photos.length || patient.legacyPhotoRef) {
-    const photoNodes = [];
-    if (photos.length) {
-      photoNodes.push(
+  if (photos.length) {
+    bodyChildren.push(
+      el(
+        'div',
+        { class: 'detail-item' },
+        el('div', { class: 'detail-label' }, `ภาพถ่าย (${photos.length} ภาพ)`),
         el(
           'div',
           { class: 'photo-preview-grid' },
@@ -168,27 +184,6 @@ export function openPatientDetailDialog(patient, { isAdmin, onEdit, onDelete }) 
             )
           )
         )
-      );
-    }
-    if (patient.legacyPhotoRef) {
-      const ref = patient.legacyPhotoRef.trim();
-      photoNodes.push(
-        el(
-          'div',
-          { style: 'margin-top: 0.45rem; font-size: 0.85rem;' },
-          'อ้างอิงภาพเดิมจากไฟล์โรงพัก: ',
-          isSafeHttpUrl(ref)
-            ? el('a', { href: ref, target: '_blank', rel: 'noopener noreferrer' }, ref)
-            : el('strong', {}, ref)
-        )
-      );
-    }
-    bodyChildren.push(
-      el(
-        'div',
-        { class: 'detail-item' },
-        el('div', { class: 'detail-label' }, `ภาพถ่าย (${photos.length} ภาพ)`),
-        ...photoNodes
       )
     );
   }
